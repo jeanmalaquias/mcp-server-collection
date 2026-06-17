@@ -1,3 +1,6 @@
 packages:
   - "packages/confluence-jira"
   - "packages/hotel-crm"
+
+onlyBuiltDependencies:
+  - esbuild

@@ -1,0 +1,24 @@
+{
+  "name": "@mcpc/confluence-jira",
+  "version": "0.1.0",
+  "description": "MCP server for Confluence + Jira (read/write) with a mock-by-default Atlassian backend.",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/server.js",
+  "bin": { "mcp-confluence-jira": "dist/server.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
