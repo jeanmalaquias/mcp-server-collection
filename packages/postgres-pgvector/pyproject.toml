@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pgvector-mcp"
+version = "0.1.0"
+description = "MCP server for hybrid semantic + structured retrieval over Postgres/pgvector."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Jean Malaquias" }]
+dependencies = [
+    "mcp>=1.2",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+postgres = ["asyncpg>=0.29"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+pgvector-mcp = "pgvector_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pgvector_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.coverage.run]
+source = ["src/pgvector_mcp"]
