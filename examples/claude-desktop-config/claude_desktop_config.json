@@ -1,0 +1,25 @@
+{
+  "_comment": "Drop these into your Claude Desktop config. TS servers must be built first (pnpm -r build); use absolute paths to the dist/server.js files. Python servers run as modules.",
+  "mcpServers": {
+    "confluence-jira": {
+      "command": "node",
+      "args": ["/abs/path/mcp-server-collection/packages/confluence-jira/dist/server.js"]
+    },
+    "hotel-crm": {
+      "command": "node",
+      "args": ["/abs/path/mcp-server-collection/packages/hotel-crm/dist/server.js"]
+    },
+    "pgvector": {
+      "command": "python",
+      "args": ["-m", "pgvector_mcp.server"]
+    },
+    "bedrock": {
+      "command": "python",
+      "args": ["-m", "bedrock_mcp.server"]
+    },
+    "foundry": {
+      "command": "python",
+      "args": ["-m", "foundry_mcp.server"]
+    }
+  }
+}

@@ -59,15 +59,18 @@ node packages/confluence-jira/dist/server.js
 Drop a server into `claude_desktop_config.json` — see
 [examples/claude-desktop-config](examples/claude-desktop-config).
 
-## Status / roadmap
+## Status
 
-- [ ] `confluence-jira` (TS)
-- [ ] `hotel-crm` (TS)
-- [ ] `postgres-pgvector` (Py)
-- [ ] `bedrock-tools` (Py)
-- [ ] `foundry-tools` (Py)
-- [ ] LangGraph + Semantic Kernel integration examples
-- [ ] npm + PyPI publish workflows
+- [x] `confluence-jira` (TS) — 8 tests, tsc clean
+- [x] `hotel-crm` (TS) — 5 tests, tsc clean
+- [x] `postgres-pgvector` (Py) — 8 tests, 100% coverage
+- [x] `bedrock-tools` (Py) — 6 tests, 100% coverage
+- [x] `foundry-tools` (Py) — 6 tests, 100% coverage
+- [x] LangGraph + Semantic Kernel + Claude Desktop integration examples
+- [x] CI (`test.yml`) + npm/PyPI publish workflows
+
+All five servers build and pass their tests; every server runs on a mock backend
+with zero credentials.
 
 ## License
 

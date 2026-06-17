@@ -1,0 +1,29 @@
+name: publish-pypi
+
+# Publishes the Python packages to PyPI on a version tag (e.g. py-v0.1.0),
+# using PyPI Trusted Publishing (OIDC) — no long-lived API token.
+on:
+  push:
+    tags: ["py-v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        package: [postgres-pgvector, bedrock-tools, foundry-tools]
+    permissions:
+      id-token: write   # Trusted Publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          pip install build
+          python -m build packages/${{ matrix.package }} --outdir dist
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist
